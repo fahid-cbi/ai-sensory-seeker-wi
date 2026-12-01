@@ -1,0 +1,290 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm white page background #FFFDF9 */
+    --background: 40 100% 99%;
+    /* Body text #2A2A33 */
+    --foreground: 240 16% 18%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 218 41% 24%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 218 41% 24%;
+
+    /* Navy #0A1C58 */
+    --primary: 226 80% 19%;
+    --primary-foreground: 40 100% 99%;
+
+    --secondary: 40 25% 88%;
+    --secondary-foreground: 226 80% 19%;
+    --muted: 40 20% 86%;
+    --muted-foreground: 218 20% 45%;
+
+    /* Gold #BC8431 (labels, rules, card borders) */
+    --accent: 36 59% 47%;
+    --accent-foreground: 0 0% 100%;
+    --accent-light: 36 52% 72%; /* #E6C48A light gold for dark sections */
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 40 25% 84%;
+    --input: 40 25% 84%;
+    --ring: 36 59% 47%;
+    --radius: 0.5rem;
+
+    /* Decorative bands + accents */
+    --picture-band: 188 45% 87%; /* #CFE9ED pale teal (one shade stronger) */
+    --navy-band: 207 86% 14%; /* #052844 deep navy */
+    --cta: 21 72% 48%; /* #D46122 orange */
+    --cta-foreground: 0 0% 100%;
+    --teal: 189 65% 44%; /* #27A4BA */
+    --yellow: 37 91% 55%; /* #F5A623 */
+    --rust: 15 60% 40%; /* #A24728 */
+    --mauve: 325 17% 28%; /* #543C4A */
+    --cream: 41 42% 92%; /* #F4EFE4 emblem circle fill */
+    --ink: 0 0% 12%; /* #1F1F1F dark body text */
+    --brand-navy: 207 86% 15%; /* #052845 right card navy */
+    --navy-card: 207 79% 21%; /* #0B3A60 lighter navy card */
+    --section-muted: 210 24% 83%; /* #C9D3DD readable text on navy */
+    --desc-text: 240 7% 31%; /* #4A4A55 card descriptions */
+    --value-label: 18 62% 39%; /* #A04926 VALUE label */
+    --adhd-coral: 17 78% 93%; /* #FBE6DE soft coral ADHD section bg */
+
+    /* /choose page accents */
+    --choose-bg: 35 68% 95%; /* #FBF4EA bright warm cream */
+    --sunny-blue: 189 39% 87%; /* #CFE6EA light sunny blue */
+    --bright-cta: 14 77% 54%; /* #E4572E bright orange */
+    --bright-cta-foreground: 0 0% 100%;
+    --confetti-coral: 14 77% 54%; /* #E4572E */
+    --confetti-teal: 187 59% 45%; /* #2FA8B8 */
+    --confetti-yellow: 36 80% 57%; /* #E9A23B */
+    --confetti-purple: 279 32% 49%; /* #8A55A6 */
+
+    /* Five-block toolkit stripe */
+    --stripe-1: 207 86% 14%; /* #052844 */
+    --stripe-2: 194 40% 39%; /* #3C798B */
+    --stripe-3: 36 59% 47%; /* #BC8431 */
+    --stripe-4: 15 60% 40%; /* #A24728 */
+    --stripe-5: 325 17% 28%; /* #543C4A */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans font-medium;
+  }
+}
+
+@layer components {
+  .btn-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 4.25rem;
+    width: 100%;
+    padding: 0 2.25rem;
+    border-radius: 0.625rem;
+    background-color: hsl(var(--cta));
+    color: hsl(var(--cta-foreground));
+    font-family: var(--font-sans, "Montserrat"), sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    font-size: 22px;
+    line-height: 1.2;
+    white-space: nowrap;
+    box-shadow: 0 10px 22px -8px rgba(212, 97, 34, 0.55);
+    transition:
+      transform 0.15s ease,
+      background-color 0.15s ease,
+      box-shadow 0.15s ease;
+    cursor: pointer;
+  }
+  @media (min-width: 768px) {
+    .btn-cta {
+      width: auto;
+    }
+  }
+  /* On small phones, shrink the font so the label fits on one line */
+  @media (max-width: 480px) {
+    .btn-cta {
+      font-size: 18px;
+      padding: 0 1.25rem;
+    }
+  }
+  @media (max-width: 360px) {
+    .btn-cta {
+      font-size: 16px;
+      padding: 0 1rem;
+    }
+  }
+  .btn-cta:hover {
+    background-color: hsl(21 70% 43%);
+    transform: translateY(-1px);
+    box-shadow: 0 14px 26px -8px rgba(212, 97, 34, 0.6);
+  }
+  .btn-cta:active {
+    transform: scale(0.99);
+  }
+
+  .btn-bundle {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    height: 4.25rem;
+    width: 100%;
+    padding: 0.5rem 2.25rem;
+    border-radius: 0.625rem;
+    background-color: hsl(var(--brand-navy));
+    color: hsl(var(--accent-light));
+    border: 2px solid hsl(var(--accent));
+    font-family: var(--font-sans, "Montserrat"), sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    font-size: 20px;
+    line-height: 1.15;
+    box-shadow: 0 10px 22px -10px rgba(5, 40, 69, 0.5);
+    transition:
+      transform 0.15s ease,
+      background-color 0.15s ease,
+      box-shadow 0.15s ease;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  @media (min-width: 768px) {
+    .btn-bundle {
+      width: auto;
+    }
+  }
+  .btn-bundle:hover {
+    background-color: hsl(207 86% 19%);
+    transform: translateY(-1px);
+    box-shadow: 0 14px 26px -10px rgba(5, 40, 69, 0.6);
+  }
+  .btn-bundle:active {
+    transform: scale(0.99);
+  }
+  .btn-bundle .btn-bundle__sub {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: hsl(var(--accent));
+  }
+
+  .toolkit-lift {
+    filter: drop-shadow(0 18px 32px rgba(5, 40, 68, 0.28));
+  }
+
+  .price-slash {
+    position: relative;
+    display: inline-block;
+    font-variant-numeric: lining-nums;
+    font-feature-settings: "lnum" 1;
+    line-height: 1;
+  }
+  .price-slash::after {
+    content: "";
+    position: absolute;
+    left: -8%;
+    right: -8%;
+    top: 52%;
+    height: 3px;
+    background: #e4572e;
+    border-radius: 2px;
+    transform: rotate(-20deg);
+    transform-origin: center;
+  }
+}
+
+@layer utilities {
+  .bg-picture-band {
+    background-color: hsl(var(--picture-band));
+  }
+  .bg-navy-band {
+    background-color: hsl(var(--navy-band));
+  }
+  .bg-cta {
+    background-color: hsl(var(--cta));
+  }
+  .text-teal-accent {
+    color: hsl(var(--teal));
+  }
+  .bg-teal-accent {
+    background-color: hsl(var(--teal));
+  }
+  .bg-yellow-accent {
+    background-color: hsl(var(--yellow));
+  }
+  .text-accent-light {
+    color: hsl(var(--accent-light));
+  }
+  .text-section-muted {
+    color: hsl(var(--section-muted));
+  }
+  .bg-cream {
+    background-color: hsl(var(--cream));
+  }
+  .text-ink {
+    color: hsl(var(--ink));
+  }
+  .bg-brand-navy {
+    background-color: hsl(var(--brand-navy));
+  }
+  .bg-navy-card {
+    background-color: hsl(var(--navy-card));
+  }
+  .bg-stripe-1 {
+    background-color: hsl(var(--stripe-1));
+  }
+  .bg-stripe-2 {
+    background-color: hsl(var(--stripe-2));
+  }
+  .bg-stripe-3 {
+    background-color: hsl(var(--stripe-3));
+  }
+  .bg-stripe-4 {
+    background-color: hsl(var(--stripe-4));
+  }
+  .bg-stripe-5 {
+    background-color: hsl(var(--stripe-5));
+  }
+  .bg-choose {
+    background-color: hsl(var(--choose-bg));
+  }
+  .bg-adhd-coral {
+    background-color: hsl(var(--adhd-coral));
+  }
+  .bg-adhd-pill {
+    background-color: #e4572e;
+  }
+  .bg-sunny-blue {
+    background-color: hsl(var(--sunny-blue));
+  }
+  .bg-bright-cta {
+    background-color: hsl(var(--bright-cta));
+  }
+  .text-bright-cta-foreground {
+    color: hsl(var(--bright-cta-foreground));
+  }
+  .text-confetti-coral {
+    color: hsl(var(--confetti-coral));
+  }
+  .text-confetti-teal {
+    color: hsl(var(--confetti-teal));
+  }
+  .text-confetti-yellow {
+    color: hsl(var(--confetti-yellow));
+  }
+  .text-confetti-purple {
+    color: hsl(var(--confetti-purple));
+  }
+}
