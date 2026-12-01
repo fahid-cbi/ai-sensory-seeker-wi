@@ -9,6 +9,7 @@ import TherapySupplies from "./pages/TherapySupplies";
 import SensorySeeker from "./pages/SensorySeeker";
 import Choose from "./pages/Choose";
 import ThankYou from "./pages/ThankYou";
+import BrainBoostOffer from "./pages/BrainBoostOffer";
 import NotFound from "./pages/NotFound";
 import { CartProvider } from "./contexts/CartContext";
 
@@ -25,6 +26,7 @@ const App = () => (
             <Route path="/" element={<SensorySeeker />} />
             <Route path="/choose" element={<Choose />} />
             <Route path="/thank-you" element={<ThankYou />} />
+            <Route path="/brain-boost-offer" element={<BrainBoostOffer />} />
             <Route path="/consultation" element={<Consultation />} />
             <Route path="/intake" element={<Intake />} />
             <Route path="/lindseys-favorites" element={<TherapySupplies />} />

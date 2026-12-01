@@ -37,7 +37,10 @@ export default function SensorySeeker() {
   const navigate = useNavigate();
 
   const handleCheckout = () => {
-    navigate("/choose");
+    // Sub-account product: "Sensory Seeker Survival Toolkit" ($27).
+    // Native Payments checkout redirects post-purchase to the
+    // /brain-boost-offer one-click upsell page.
+    navigate("/brain-boost-offer");
   };
 
   const [showSticky, setShowSticky] = useState(false);
